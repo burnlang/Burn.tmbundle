@@ -104,7 +104,7 @@
 			<array>
 				<dict>
 					<key>match</key>
-					<string>\b(def)\s+(?:(abstract|static)\s+)?(type|struct|record|interface|trait|enum|annotation)\s+([A-Za-z_][A-Za-z0-9_]*)</string>
+					<string>\b(def)\s+(?:(abstract|static)\s+)?(type|value|struct|class|record|interface|trait|enum|annotation)\s+([A-Za-z_][A-Za-z0-9_]*)</string>
 					<key>captures</key>
 					<dict>
 						<key>1</key>
@@ -196,7 +196,7 @@
 					<key>name</key>
 					<string>keyword.control.burn</string>
 					<key>match</key>
-					<string>\b(if|else|while|for|in|match|return|break|continue|await|import)\b</string>
+					<string>\b(if|else|while|for|in|match|return|break|continue|await|import|throw|try|catch|finally)\b</string>
 				</dict>
 				<dict>
 					<key>name</key>
