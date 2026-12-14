@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every bundle file is a valid property list
+        run: |
+          find . -not -path './.git/*' -type f \
+            \( -name '*.plist' -o -name '*.tmPreferences' -o -name '*.tmSnippet' -o -name '*.tmLanguage' -o -name '*.tmCommands' \) \
+            -print0 | xargs -0 -n1 python3 -c 'import plistlib, sys; plistlib.load(open(sys.argv[1], "rb")); print("ok", sys.argv[1])'
